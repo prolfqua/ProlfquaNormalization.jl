@@ -66,16 +66,16 @@ normalize_pqn(x::AbstractMatrix) = normalize_raw(x, "pqn")
 include("regression.jl")
 include("loessf.jl")
 
-entry(fun, scale) = (fun = fun, input_scale = scale, output_scale = scale)
+entry(fun, scale, label) = (fun = fun, input_scale = scale, output_scale = scale, label = label)
 
-"Matrix functions and their input and output scales, keyed by method name."
+"Matrix functions, their input and output scales and display labels, keyed by method name."
 normalization_methods() = (
-    tic = entry(normalize_tic, "raw"),
-    median = entry(normalize_median, "raw"),
-    pqn = entry(normalize_pqn, "raw"),
-    rlr = entry(normalize_rlr, "log2"),
-    rlrma = entry(normalize_rlrma, "log2"),
-    loessf = entry(normalize_loessf, "log2"),
+    tic = entry(normalize_tic, "raw", "TIC · Total ion current"),
+    median = entry(normalize_median, "raw", "Median scaling"),
+    pqn = entry(normalize_pqn, "raw", "PQN · Probabilistic quotient"),
+    rlr = entry(normalize_rlr, "log2", "RLR · Robust linear regression"),
+    rlrma = entry(normalize_rlrma, "log2", "RlrMA · Robust regression of differences"),
+    loessf = entry(normalize_loessf, "log2", "LoessF · Fast cyclic loess"),
 )
 
 end

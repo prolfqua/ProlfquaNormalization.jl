@@ -26,6 +26,7 @@ end
         for (name, method) in pairs(normalization_methods())
             input = method.input_scale == "raw" ? raw : log2.(raw)
             @testset "$name" begin
+                @test method.label isa String && !isempty(method.label)
                 same_matrix(method.fun(input), matrix(string(name)))
             end
         end
