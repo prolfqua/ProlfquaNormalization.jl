@@ -1,0 +1,22 @@
+name = "ProlfquaNormalization"
+uuid = "d15fcf3d-c090-46ca-b817-6bde3aa8f256"
+version = "0.1.0"
+authors = ["Witold Wolski"]
+
+[deps]
+Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
+
+[compat]
+Aqua = "0.8"
+CSV = "1.3"
+Statistics = "1.11.5"
+Test = "1"
+julia = "1.12"
+
+[extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Aqua", "CSV", "Test"]
